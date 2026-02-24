@@ -2,25 +2,41 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>My Special Page 💖</title>
+  <title>Happy Birthday Baby 💖</title>
 
   <style>
     body {
-      background-color: #F8C8DC; /* Baby Pink */
-      text-align: center;
-      font-family: 'Arial', sans-serif;
       margin: 0;
       padding: 0;
+      background-color: #F8C8DC; /* Baby Pink */
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: white;
     }
 
     .container {
-      padding: 60px 20px;
+      position: relative;
+      z-index: 2;
+      padding: 80px 20px;
     }
 
+    /* Animated Title */
     h1 {
-      color: white;
-      font-size: 42px;
-      margin-bottom: 20px;
+      font-size: 48px;
+      margin-bottom: 30px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      to {
+        transform: scale(1.1);
+        opacity: 1;
+      }
     }
 
     .message {
@@ -29,7 +45,6 @@
       border-radius: 20px;
       max-width: 700px;
       margin: 0 auto 40px auto;
-      color: white;
       font-size: 20px;
       line-height: 1.8;
     }
@@ -40,20 +55,32 @@
       box-shadow: 0 10px 25px rgba(0,0,0,0.25);
     }
 
-    .footer {
-      margin-top: 40px;
-      font-size: 14px;
-      color: white;
-      opacity: 0.8;
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      color: #C2185B; /* Dark Pink */
+      animation: floatUp linear infinite;
     }
-  </style>
 
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+  </style>
 </head>
 <body>
 
   <div class="container">
-
-    <h1>Happy Birthday 💕</h1>
+    <h1>Happy Birthday Baby 💕</h1>
 
     <div class="message">
       كل سنة و انت سالم يا قلبي، انشاءلله تكون سنة حلوة عليك، الله يحميك و يخليلي ياك.<br><br>
@@ -63,12 +90,25 @@
     </div>
 
     <img src="IMG_5179.jpeg" alt="Special Photo">
-
-    <div class="footer">
-      Made with love 💗
-    </div>
-
   </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      heart.style.fontSize = (20 + Math.random() * 30) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
 
 </body>
 </html>
